@@ -1,0 +1,6 @@
+cloudera-quickstart-vm-*/
+*.ovf
+*.vmdk
+*.zip
+*.pdf
+.DS_Store

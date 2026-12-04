@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Data Analytics — Hadoop HDFS &amp; MapReduce Lab Report</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --indigo: #1e1b4b;
+      --cyan: #0891b2;
+      --amber: #d97706;
+      --emerald: #059669;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg-light: #f8fafc;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--navy);
+      background: #e2e8f0;
+      line-height: 1.5;
+      font-size: 9.8pt;
+    }
+    .page {
+      max-width: 210mm;
+      margin: 16px auto;
+      background: #ffffff;
+      padding: 14mm 16mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .page { margin: 0; padding: 10mm 13mm; box-shadow: none; border-radius: 0; page-break-after: always; }
+    }
+    .cover-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0891b2 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border-bottom: 5px solid var(--amber);
+    }
+    .cover-tag {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.35);
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .cover-header h1 { font-size: 1.65rem; margin-bottom: 4px; }
+    .cover-header p { color: #cbd5e1; font-size: 0.92rem; }
+    h2 {
+      font-size: 1.12rem;
+      color: var(--indigo);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 4px;
+      margin: 14px 0 8px;
+    }
+    p { margin-bottom: 8px; color: var(--slate); }
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .concept-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .concept-box strong { display: block; color: var(--navy); margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.82rem; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 6px 8px; }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--slate); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--bg-light); }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 0.84em;
+      border: 1px solid #e2e8f0;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #a7f3d0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre;
+      margin: 8px 0;
+    }
+    .screenshot {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: CONCEPTS & COMMANDS -->
+  <div class="page">
+    <div class="cover-header">
+      <div class="cover-tag">Big Data Analytics &bull; Lab Report</div>
+      <h1>Hadoop HDFS &amp; MapReduce WordCount</h1>
+      <p>Cloudera QuickStart 5.13.0 on Oracle VirtualBox 7.2 &bull; Student: Ahmed Maatoug</p>
+    </div>
+
+    <h2>1. Core Big Data Concepts</h2>
+    <div class="concept-grid">
+      <div class="concept-box">
+        <strong>What is Apache Hadoop?</strong>
+        An open-source framework for storing and processing massive datasets across clusters of commodity hardware.
+      </div>
+      <div class="concept-box" style="border-top-color: var(--amber);">
+        <strong>What is HDFS &amp; Why?</strong>
+        <em>Hadoop Distributed File System</em> splits large files into blocks across nodes with replication for fault tolerance. MapReduce reads input from HDFS.
+      </div>
+      <div class="concept-box" style="border-top-color: var(--emerald);">
+        <strong>What is MapReduce?</strong>
+        A parallel processing model: <strong>Map</strong> emits <code>(word, 1)</code>, <strong>Shuffle</strong> groups keys, and <strong>Reduce</strong> sums counts into <code>part-r-00000</code>.
+      </div>
+    </div>
+
+    <h2>2. Step-by-Step Commands &amp; Definitions</h2>
+    <table>
+      <thead><tr><th>Command</th><th>Definition &amp; Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>sudo -u hdfs hdfs dfsadmin -safemode leave</code></td><td>Exits HDFS NameNode read-only Safe Mode after VM boot so files can be written.</td></tr>
+        <tr><td><code>printf "..." &gt; big.txt</code></td><td>Creates the local input text file on CentOS.</td></tr>
+        <tr><td><code>hadoop fs -copyFromLocal big.txt</code></td><td>Uploads <code>big.txt</code> from local disk into HDFS (<code>/user/cloudera/big.txt</code>).</td></tr>
+        <tr><td><code>hadoop fs -ls</code></td><td>Lists files and directories stored inside your HDFS home directory.</td></tr>
+        <tr><td><code>hadoop fs -cp big.txt big2.txt</code></td><td>Copies a file from one path to another inside HDFS.</td></tr>
+        <tr><td><code>hadoop fs -copyToLocal out/part-r-00000</code></td><td>Downloads the final MapReduce output file from HDFS back to local disk.</td></tr>
+        <tr><td><code>hadoop fs -rm big2.txt</code></td><td>Deletes a file from HDFS.</td></tr>
+        <tr><td><code>hadoop jar ... wordcount big.txt out</code></td><td>Executes the Java WordCount MapReduce job (<code>out</code> must not exist beforehand).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Live Verification Run (Defense Demo)</h2>
+    <div class="code-block">hadoop jar /usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar wordcount big.txt out2
+hadoop fs -cat out2/part-r-00000</div>
+  </div>
+
+  <!-- PAGE 2: PROOF OF WORK SCREENSHOT -->
+  <div class="page">
+    <h2>4. Verified Execution &amp; Output Screenshot</h2>
+    <p>The screenshot below shows the completed MapReduce job (<code>Bytes Read=87</code>, <code>Bytes Written=64</code>), the extracted <code>part-r-00000</code> word counts, and all HDFS file operations (<code>-ls</code>, <code>-cp</code>, <code>-copyToLocal</code>, <code>-rm</code>) running inside Cloudera QuickStart 5.13.0.</p>
+    <img class="screenshot" src="cloudera_proof.jpg" alt="Cloudera QuickStart Hadoop WordCount Proof" />
+  </div>
+
+</body>
+</html>

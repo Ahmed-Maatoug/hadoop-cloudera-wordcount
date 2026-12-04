@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Data Analytics — Hadoop &amp; Cloudera Study Guide</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber);
+      padding: 24px 28px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 1.65rem; margin-bottom: 6px; color: #fff; }
+    .hero p { color: var(--muted); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      color: var(--amber);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--cyan); font-weight: 600; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+    code {
+      background: #1e293b;
+      color: var(--amber);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.88em;
+    }
+    ul { margin-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Big Data Analytics — Cloudera QuickStart &amp; Hadoop Guide</h1>
+      <p>Step-by-step concepts, HDFS commands, MapReduce flow, and exam explanations.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Core Concepts (Explain This to Your Professor)</h2>
+      <ul>
+        <li><strong>HDFS (Hadoop Distributed File System):</strong> Splits huge files into blocks across multiple machines with replication (fault tolerance). <em>Input data</em> and <em>final Reduce output</em> live in HDFS.</li>
+        <li><strong>Local File System vs. HDFS (Slide 21):</strong> Intermediate <em>Map</em> results are stored on each node's local disk (not HDFS) because if a map task fails, Hadoop simply re-runs it on another node.</li>
+        <li><strong>MapReduce (WordCount):</strong>
+          <strong>Map</strong> reads lines and emits <code>(word, 1)</code> pairs &rarr;
+          <strong>Shuffle &amp; Sort</strong> groups identical words together &rarr;
+          <strong>Reduce</strong> sums the counts and writes <code>part-r-00000</code> into HDFS.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Essential HDFS &amp; MapReduce Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What It Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>hadoop fs -copyFromLocal big.txt</code></td><td>Uploads <code>big.txt</code> from local Linux disk into HDFS</td></tr>
+          <tr><td><code>hadoop fs -ls</code></td><td>Lists files in your HDFS home directory</td></tr>
+          <tr><td><code>hadoop fs -cp big.txt big2.txt</code></td><td>Copies a file inside HDFS</td></tr>
+          <tr><td><code>hadoop fs -copyToLocal out/part-r-00000</code></td><td>Downloads the MapReduce result from HDFS to local disk</td></tr>
+          <tr><td><code>hadoop fs -rm big2.txt</code></td><td>Deletes a file in HDFS</td></tr>
+          <tr><td><code>hadoop jar ... wordcount big.txt out</code></td><td>Runs the Java WordCount MapReduce job (<code>out</code> must not exist yet)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Common Errors &amp; Fixes (From the Slides)</h2>
+      <ul>
+        <li><strong><code>InvalidInputException: Input path does not exist</code>:</strong> You forgot to copy <code>big.txt</code> into HDFS first (<code>hadoop fs -copyFromLocal big.txt</code>).</li>
+        <li><strong><code>VERR_SVM_DISABLED</code>:</strong> Hardware virtualization (Intel VT-x / AMD-V) is disabled in BIOS.</li>
+        <li><strong>VM looks frozen on boot:</strong> Cloudera QuickStart takes 1–3 minutes to start all Hadoop daemons — just wait.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

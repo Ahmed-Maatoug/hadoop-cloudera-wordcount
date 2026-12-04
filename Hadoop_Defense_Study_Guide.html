@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Defense Study Guide — Hadoop &amp; Cloudera</title>
+  <style>
+    :root { --bg: #0b1120; --panel: #111827; --border: #1f2937; --text: #f1f5f9; --muted: #94a3b8; --cyan: #06b6d4; --green: #10b981; --amber: #f59e0b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid var(--border); border-left: 5px solid var(--cyan); padding: 22px 26px; border-radius: 10px; margin-bottom: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; }
+    h2 { font-size: 1.15rem; color: var(--cyan); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    code { background: #1e293b; color: var(--amber); padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.88em; }
+    ul { margin-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Personal Defense Study Guide — Hadoop &amp; Cloudera</h1>
+      <p>Simple, plain-English explanations so you can defend your Big Data lab with confidence.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. How to Explain This Project in 30 Seconds</h2>
+      <p style="color: var(--muted);">
+        "We imported the Cloudera QuickStart 5.13 VM into VirtualBox, exited HDFS Safe Mode, uploaded our text dataset into <strong>HDFS</strong> using <code>hadoop fs -copyFromLocal</code>, ran a distributed <strong>MapReduce WordCount</strong> job, and retrieved the final <code>part-r-00000</code> output back to the local filesystem."
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. Key Concepts &amp; Jury Q&amp;A</h2>
+      <ul>
+        <li><strong>Why did WordCount fail before <code>-copyFromLocal</code>?</strong> Because MapReduce reads input from <strong>HDFS</strong>, not your local Linux folder (<code>InvalidInputException</code>).</li>
+        <li><strong>What is HDFS Safe Mode?</strong> Right after boot, the NameNode enters read-only Safe Mode while DataNodes check in. <code>hdfs dfsadmin -safemode leave</code> exits it.</li>
+        <li><strong>Where are Map results stored vs. Reduce results?</strong> Intermediate <strong>Map</strong> outputs stay on local node disks (if a node fails, Hadoop re-runs it). Final <strong>Reduce</strong> output (<code>part-r-00000</code>) is saved in <strong>HDFS</strong> for fault tolerance.</li>
+        <li><strong>Why must the <code>out</code> directory not exist before running?</strong> Hadoop refuses to overwrite an existing output folder in HDFS to prevent accidental data loss.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
